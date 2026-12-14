@@ -1,0 +1,19 @@
+services:
+  health-receiver:
+    image: python:3.12-slim
+    container_name: health-receiver
+    restart: unless-stopped
+    user: "1000:1000"
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - HEALTH_DIR=/data/inbox
+      - HEALTH_LOG_DIR=/data
+      - HEALTH_PORT=8791
+    volumes:
+      - ./app.py:/app/app.py:ro
+      - /etc/localtime:/etc/localtime:ro
+      - ./data:/data
+    ports:
+      - "8791:8791"
+    command: ["python", "-u", "/app/app.py"]

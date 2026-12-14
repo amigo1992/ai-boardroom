@@ -1,0 +1,11 @@
+# Secrets and private data never go in the repo
+.env
+*.env
+!.env.example
+*.log
+data/
+inbox/
+*.tar.gz
+*.enc
+__pycache__/
+*.pyc

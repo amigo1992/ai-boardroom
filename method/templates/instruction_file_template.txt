@@ -1,0 +1,28 @@
+cc_[task]_s[N].txt - Session [N], [goal or idea number]
+Task: [one sentence: what this file makes the coding agent do]
+Show the RAW output of every step. If any check fails, STOP at that step and report; do not improvise a fix.
+
+HARD LIMITS
+- [Where it may work, e.g. "laptop only" or "read only from folder X on the server"]
+- No admin rights, no [containers / git / uploads / network] unless a step says so.
+- Never open or print a secrets file (.env). Never edit the originals: copy first, edit the copy.
+- [Tool quirks you have hit before, e.g. "use forward slashes in Windows paths"]
+
+STEP 1 - check the inputs
+- File: [path]. Look for duplicate downloads such as "name (1).ext"; use one only if its hash matches.
+- SHA-256 expected: [hash]. Mismatch -> STOP.
+
+STEP 2 - [action]
+- [exact command or exact rule]
+- Expected: [what good output looks like]
+
+STEP 3 - prove it
+- [hash table / diff / syntax check / test run], printed raw.
+- Any mismatch -> STOP (do not delete anything).
+
+STEP 4 - clean up (only if every check above passed)
+- [delete temporary copies, with the command that proves they are gone]
+
+STEP 5 - final report
+- Print: [the exact list of results to show].
+- Tell [owner] which output files to attach to the chat for review.

@@ -1,0 +1,67 @@
+{
+ "_schema": {
+  "check_types": {
+   "file": "File must exist at 'path' (with date substitution) and be modified within 'freshness_min' minutes of check time.",
+   "log_pattern": "Log file at 'log_path' must contain 'pattern' (regex) within last 'freshness_min' minutes (checks log mtime, then greps last 50 lines).",
+   "container_running": "Container named 'container' must appear in 'docker ps' output.",
+   "skip": "Job is not monitored. Reason must be documented in '_comment'."
+  },
+  "date_substitution": "Use {YYYY-MM-DD} in paths for today's date in local time.",
+  "check_after": "Time of day (HH:MM, local time) after which this job is evaluated. null = always evaluated.",
+  "schedule_type": "daily / weekly / every_15min — informational only.",
+  "on_days": "ISO weekday numbers (Mon=1, Sun=7) for weekly jobs. Empty list = every day.",
+  "exempt_from_sync_check": "Jobs listed here are NOT expected to appear in /etc/cron.d/. The monitor itself is always exempt."
+ },
+ "exempt_from_sync_check": [],
+ "jobs": {
+  "ai-boardroom-backup": {
+   "_comment": "Runs nightly at 02:00 and produces a dated tar.gz.",
+   "schedule_type": "daily",
+   "check_type": "file",
+   "path": "/srv/backups/ai-boardroom/backup-{YYYY-MM-DD}.tar.gz",
+   "freshness_min": 1440,
+   "check_after": "03:00",
+   "on_days": []
+  },
+  "ai-boardroom-briefing": {
+   "_comment": "Runs early each morning and saves a dated markdown briefing.",
+   "schedule_type": "daily",
+   "check_type": "file",
+   "path": "/srv/ai-boardroom/briefings/{YYYY-MM-DD}.md",
+   "freshness_min": 1440,
+   "check_after": "06:10",
+   "on_days": []
+  },
+  "ai-boardroom-offsite": {
+   "_comment": "Runs daily and encrypts the newest backup for the weekly laptop pull.",
+   "schedule_type": "daily",
+   "check_type": "log_pattern",
+   "log_path": "/srv/backups/ai-boardroom/offnas.log",
+   "pattern": "Offnas: ok",
+   "freshness_min": 1440,
+   "check_after": "03:30",
+   "on_days": [],
+   "dated": true
+  },
+  "ai-boardroom-weekly-report": {
+   "_comment": "Runs on Sundays and logs a line when the PDF report is written.",
+   "schedule_type": "weekly",
+   "check_type": "log_pattern",
+   "log_path": "/srv/backups/ai-boardroom/weekly-pdf.log",
+   "pattern": "PDF written:",
+   "freshness_min": 1440,
+   "check_after": "16:30",
+   "on_days": [
+    7
+   ]
+  },
+  "transcription-worker-running": {
+   "_comment": "Checks that the transcription worker container is running.",
+   "schedule_type": "every_15min",
+   "check_type": "container_running",
+   "container": "transcription-worker",
+   "check_after": null,
+   "on_days": []
+  }
+ }
+}
