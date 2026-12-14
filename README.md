@@ -88,7 +88,7 @@ The method is in [`method/`](method/), with templates you can copy.
 
 ## What's not here, and why
 
-The full system also handles private areas of my life (personal notes, health, finances). None of that code or data is in this repo, and the pieces here were rewritten or cleaned with a scanner plus a line-by-line read before publishing. Paths are placeholders (`/srv/ai-boardroom/...`); secrets live only in `.env` files, which are never committed (see `.gitignore` and the `.env.example` files).
+The full system also handles private areas of my life (personal notes, health, finances). None of that private data is in this repo. The only health-related piece is `health-receiver/`, which is the plumbing that files incoming data; it contains no readings. Everything here was rewritten or cleaned with a scanner plus a line-by-line read before publishing. Paths are placeholders (`/srv/ai-boardroom/...`); secrets live only in `.env` files, which are never committed (see `.gitignore` and the `.env.example` files).
 
 ## Status and honest notes
 
