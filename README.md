@@ -26,31 +26,32 @@ A personal AI system that runs on a small computer in my home. I designed and di
 ## How it works
 
 ```mermaid
-flowchart LR
-    phone["My phone<br/>(Telegram, health app)"]
-    laptop["My laptop<br/>(build tools)"]
-    subgraph home["Home server (NAS, Docker)"]
-        agent["AI assistant<br/>(chat)"]
-        jobs["Scheduled jobs<br/>(Python + cron)"]
-        files[("Markdown files<br/>= the memory")]
-        dash["Private dashboard"]
-        monitor["Monitor<br/>(green is silent)"]
+flowchart TB
+    phone["My phone"]
+    subgraph home["Home server (NAS)"]
+        agent["AI assistant"]
+        jobs["Daily jobs"]
+        files[("Files = memory")]
+        dash["Dashboard"]
+        monitor["Monitor"]
         backup["Nightly backup"]
     end
-    cloud["Cloud AI models<br/>(via API)"]
-    offsite["Encrypted copy<br/>off the server"]
+    cloud["Cloud AI models"]
+    offsite["Encrypted copy"]
+    laptop["My laptop"]
 
     phone -- "private network" --> agent
     phone -- "private network" --> dash
+    agent --> files
+    jobs --> files
+    files --> dash
     agent --> cloud
     jobs --> cloud
-    jobs --> files
-    agent --> files
-    files --> dash
-    monitor -. "checks outputs" .-> jobs
-    monitor -- "alert only if broken" --> phone
-    files --> backup --> offsite
-    laptop -- "pulls weekly" --> offsite
+    monitor -. "checks" .-> jobs
+    monitor -- "alerts" --> phone
+    files --> backup
+    backup --> offsite
+    laptop -- "weekly pull" --> offsite
 ```
 
 ## What's in this repo
@@ -95,3 +96,11 @@ The full system also handles private areas of my life (personal notes, health, f
 - `briefing/` is a cleaned-up rewrite of the pattern, with made-up sources; the production version reads my own feeds.
 - `health-receiver/` is new: plain HTTP, private network only, and the phone side's background reliability is still being tested.
 - The investing side of my system is research and record-keeping only. Nothing here is financial advice.
+
+## Built with
+
+Hermes Agent by Nous Research (the chat assistant), Docker, Python, cron, Tailscale (private network), ntfy (phone alerts), Telegram (chat), OpenRouter (access to cloud AI models), and AI coding assistants. Thanks to the people behind them. None of their code is copied into this repo; they are tools the system runs on or calls, each under its own licence.
+
+## Licence
+
+MIT - see [LICENSE](LICENSE). Reuse anything here; keep the credit.
