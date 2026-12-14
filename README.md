@@ -23,6 +23,18 @@ A personal AI system that runs on a small computer in my home. I designed and di
 | Every hour | The monitor checks 33 scheduled jobs. Silence means all is well. |
 | Overnight | Backup of data and settings, then an encrypted copy for my laptop, then a test that the copy can be decrypted. |
 
+## What it's like to use
+
+A typical day. Made-up examples; my real messages stay private.
+
+| When | Me | The system |
+|---|---|---|
+| Morning | | **Morning summary**, written overnight: 1) two of my sources expect rate cuts to come later than hoped; 2) three sources covered the same new AI chip; 3) a video I saved yesterday says the opposite of one of them. *Read: 3 newsletters, 2 videos, 41 messages.* |
+| Driving | Voice note (0:42): "Idea for the garden: a planter that waters itself..." | Typed out and saved to **Notes > Home projects**. |
+| Lunch | A YouTube link about cutting power bills | Saved. In short: 3 changes, the biggest saving is the hot water timer. Filed under **Research**. |
+| Evening | "What did I decide about the new laptop?" | You chose to wait for the January sales, with a $1,500 limit. *(From my notes, 12 Nov)* |
+| Rarely | | **Alert:** last night's backup didn't finish. Everything else is fine. |
+
 ## How it works
 
 ```mermaid
