@@ -2,7 +2,7 @@
 
 A personal AI system that runs on a small computer in my home. I designed and directed it; I built it with AI as my engineering team.
 
-> **In one sentence:** one AI assistant I talk to on my phone, a set of automatic daily jobs that read, summarise and file information for me, and a safety net that watches every job and backs everything up, all on hardware I own.
+> **In one sentence:** one AI assistant I talk to on my phone, a set of automatic daily jobs that read, summarise and file information for me, and a safety net that watches every job and backs up the data every night, all on hardware I own.
 
 ---
 
@@ -21,7 +21,7 @@ A personal AI system that runs on a small computer in my home. I designed and di
 | Early morning | A research briefing is waiting on my phone: what my sources said overnight, where they agree, what to watch. |
 | All day | I ask the assistant questions, drop links to save for later, log notes by voice. |
 | Every hour | The monitor checks 33 scheduled jobs. Silence means all is well. |
-| Overnight | Full backup, then an encrypted copy for my laptop, then a test that the copy can be decrypted. |
+| Overnight | Backup of data and settings, then an encrypted copy for my laptop, then a test that the copy can be decrypted. |
 
 ## How it works
 
@@ -60,7 +60,7 @@ Five pieces, cleaned of anything personal. Each folder has its own README.
 
 | Folder | What it shows |
 |---|---|
-| [`monitoring/`](monitoring/) | **"Green is silent."** An hourly monitor that judges each job by its output (is the file fresh? did the log say ok today?), never by the job's own word. A failing job alerts once a day at most, and the monitor flags any scheduled job that nobody is watching. |
+| [`monitoring/`](monitoring/) | **"Green is silent."** An hourly monitor that judges each job by the evidence it leaves (a fresh output file, or a dated success line written only after the work is checked), not by whether it ran. A failing job alerts once a day at most, and the monitor flags any scheduled job that nobody is watching. |
 | [`backup/`](backup/) | A nightly backup that admits failure (a broken archive is renamed `.failed`, so the monitor catches it), plus an encrypted copy for a second machine, test-decrypted every night. |
 | [`briefing/`](briefing/) | The pattern behind my morning briefing: Python collects, the AI only writes, from a fixed template, with model fallback and a code-built footer that exposes a dead data source. |
 | [`health-receiver/`](health-receiver/) | A tiny server that receives sleep and step data pushed from my phone and files it, unread, at home. |
@@ -72,7 +72,7 @@ Five pieces, cleaned of anything personal. Each folder has its own README.
 2. **Files are the memory.** Every output is saved as a readable markdown file. Databases are only indexes; the files survive any rebuild.
 3. **Python collects, the AI reasons.** Nothing predictable goes through an AI call.
 4. **Fixed templates, code-built footers.** The AI fills a set structure; counts and status lines are written by code, so a broken data source shows up as "0" instead of a confident summary.
-5. **Judge jobs by their output.** A job saying "done" is not evidence. A fresh file is.
+5. **Judge jobs by their evidence.** A job that merely ran proves nothing; a fresh output file, or a dated success line written only after the work is checked, does.
 6. **Recovery is designed in.** Backups exist, are private, are copied off the server, and are tested.
 7. **Swappable parts.** The agent framework and the AI model are separate layers; model lists live in settings, not code.
 

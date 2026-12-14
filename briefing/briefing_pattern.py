@@ -13,7 +13,7 @@ The idea: Python collects, the AI only writes.
 Exit code is non-zero on failure, so the cron wrapper can raise an alert.
 
 A cleaned-up example based on my production pipeline; the sources here are made up.
-Standard library only.
+Standard library only; Python 3.8+. Times use the server's own clock and time zone.
 
 Source file format, one message per line:
   SOURCES_DIR/<source>/<YYYY-MM-DD>.md
@@ -24,11 +24,9 @@ import json
 import os
 import sys
 import urllib.request
-import zoneinfo
 
 NL = chr(10)
 
-TZ = zoneinfo.ZoneInfo(os.environ.get("TZ_NAME", "UTC"))
 SOURCES_DIR = os.environ.get("SOURCES_DIR", "/srv/ai-boardroom/sources")
 BRIEFING_DIR = os.environ.get("BRIEFING_DIR", "/srv/ai-boardroom/briefings")
 STATE_FILE = os.environ.get("BRIEFING_STATE_FILE", "/srv/ai-boardroom/briefing_state.json")
@@ -58,14 +56,14 @@ Material covers {window}.
 
 
 def log(msg):
-    print(datetime.datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S") + " " + msg, flush=True)
+    print(datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S") + " " + msg, flush=True)
 
 
 def load_window(now):
     """From the last successful run to now; first run = the last 24 hours."""
     try:
         with open(STATE_FILE) as f:
-            prev = datetime.datetime.fromisoformat(json.load(f)["last_run"])
+            prev = datetime.datetime.fromisoformat(json.load(f)["last_run"]).astimezone()
     except (OSError, ValueError, KeyError):
         prev = now - datetime.timedelta(hours=24)
     return prev, now
@@ -84,7 +82,7 @@ def read_source(source, start, end):
                     if len(parts) != 3:
                         continue
                     try:
-                        ts = datetime.datetime.fromisoformat(parts[0]).replace(tzinfo=TZ)
+                        ts = datetime.datetime.fromisoformat(parts[0]).astimezone()  # naive = server local time
                     except ValueError:
                         continue
                     if start < ts <= end:
@@ -159,7 +157,7 @@ def main():
     if not MODELS or not API_KEY:
         log("FAILED: BRIEFING_MODELS and AI_API_KEY must be set in .env")
         return 2
-    start, end = load_window(datetime.datetime.now(TZ))
+    start, end = load_window(datetime.datetime.now().astimezone())
     material, counts = [], {}
     for source in SOURCES:
         msgs = read_source(source, start, end)
@@ -185,7 +183,7 @@ def main():
     os.replace(STATE_FILE + ".tmp", STATE_FILE)
 
     send_telegram(briefing)
-    log("Briefing: ok")  # the monitor looks for this dated success line
+    log("Briefing: ok")  # dated success line, for a log_pattern check if you prefer one
     return 0
 
 

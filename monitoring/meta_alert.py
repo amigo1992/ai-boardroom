@@ -10,8 +10,7 @@ import os
 import re
 import subprocess
 import sys
-import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 
 # ── Config ────────────────────────────────────────────────────────────────────
 
@@ -101,8 +100,7 @@ def log_has_pattern(log_path, pattern, freshness_min, dated=False):
         m = re.search(r"(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})", hits[-1]) if hits else None
         if not m:
             return False, "dated check: no date on the last success line: " + (hits[-1][:120] if hits else "(none)")
-        from datetime import datetime as _dt
-        when = _dt.strptime(m.group(1) + " " + m.group(2), "%Y-%m-%d %H:%M")
+        when = datetime.strptime(m.group(1) + " " + m.group(2), "%Y-%m-%d %H:%M")
         age_line = (now_local().replace(tzinfo=None) - when).total_seconds() / 60
         if age_line > freshness_min:
             return False, f"last success line is {int(age_line)} min old (limit {freshness_min} min): {hits[-1][:120]}"
@@ -157,7 +155,7 @@ def clear_resolved(state, job_name):
     state.pop(job_name, None)
 
 
-def fire_alert(job_name, reason, last_log_line=None):
+def fire_alert(job_name, reason):
     """Send ntfy alert for a failed job."""
     body = f"[META] {job_name} missed\n{reason}"
     try:

@@ -15,5 +15,5 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - ./data:/data
     ports:
-      - "8791:8791"
+      - "8791:8791"   # every network interface; to listen on one address only use "<server-ip>:8791:8791"
     command: ["python", "-u", "/app/app.py"]

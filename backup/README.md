@@ -1,6 +1,6 @@
 # Backup: nightly archive + encrypted copy off the server
 
-Two small shell scripts. Together they mean one bad night (a dead disk, a bad update, a power cut) costs at most a day.
+Two small shell scripts. If the server survives a bad night (a bad update, a damaged file), you lose at most a day. If the server itself is lost, the newest copy elsewhere can be up to a week old, because the laptop pulls weekly.
 
 ## `backup.sh` - nightly archive (02:00)
 

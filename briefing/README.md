@@ -1,6 +1,6 @@
 # Briefing: the morning-briefing pattern
 
-Every morning a research briefing lands on my phone before I wake up. This folder shows the pattern behind it as a small, self-contained example. **The sources here are made up**; my production version reads my own feeds.
+Every morning a research briefing lands on my phone before I wake up. This folder shows the pattern behind it as a small example (Python 3.8+, standard library only). **The sources here are made up**; my production version reads my own feeds. It was tested end to end with made-up sources and a stand-in AI endpoint: model fallback, saving, the run window and the zero-material failure behave as described.
 
 ## The pattern
 

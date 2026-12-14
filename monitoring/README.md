@@ -4,7 +4,7 @@ An hourly monitor for every scheduled job on the server. **No message means ever
 
 ## The idea
 
-Most job failures are silent: the script runs, prints "done", and writes nothing useful. So this monitor never asks a job how it went. It checks the **output**:
+Most job failures are silent: the script runs, prints "done", and writes nothing useful. So this monitor never treats "it ran" as success. It checks the **evidence** each job leaves: a fresh output file, or a dated success line that the job writes only after its work is checked (the off-site copy, for example, writes "ok" only after a test decryption passes):
 
 | Check type | Passes when |
 |---|---|
@@ -22,7 +22,7 @@ Alerts go to [ntfy](https://ntfy.sh), a small self-hosted push service, on purpo
 ## Files
 
 - `meta_alert.py` - the monitor (Python standard library only).
-- `jobs.example.json` - five example jobs covering the three check types; the job names match the cron file names used in the other folders' READMEs. Copy it to `jobs.json` next to the script and describe your own jobs.
+- `jobs.example.json` - five example jobs covering the three check types; the backup, off-site and briefing job names match the cron file names in the other folders' READMEs. Copy it to `jobs.json` next to the script and describe your own jobs.
 
 ## Run it
 
@@ -34,3 +34,4 @@ Alerts go to [ntfy](https://ntfy.sh), a small self-hosted push service, on purpo
 - Job names in `jobs.json` should match your cron file names, so the sync check can pair them.
 - Set the server's clock to your local time zone: `check_after` times are local.
 - Known gap, by choice: nothing watches the watcher. If the monitor itself dies, nothing alerts you, so silence can also mean the monitor is down. Glance at its log now and then.
+- Known gap, to fix: an alert is marked as sent even if ntfy did not accept it, so if ntfy is down at a job's first failure that day, that alert is lost.
