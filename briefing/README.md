@@ -29,7 +29,7 @@ Why each part is there:
 
 - `briefing_pattern.py` - the pipeline (Python standard library only).
 - `run_briefing.sh` - the cron wrapper. It loads settings from a root-only `.env`, so keys never appear on a command line, and sends an ntfy alert if the run fails.
-- `.env.example` - every setting, no values.
+- `.env.example` - every setting, no secrets.
 
 ## Run it
 

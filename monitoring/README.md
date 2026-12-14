@@ -15,7 +15,7 @@ Most job failures are silent: the script runs, prints "done", and writes nothing
 
 Two extra rules make it trustworthy:
 - **Sync check:** every scheduled job file in `/etc/cron.d/` must have an entry here. Add a new job without a check and the monitor tells you.
-- **Once a day:** a failing job alerts at most once per day, so a real problem doesn't turn into a flood that gets ignored.
+- **Once a day:** a failing job alerts at most once per day, so a real problem doesn't turn into a flood that gets ignored. The unmonitored-job warning is the exception: it repeats every hour until the missing entry is added.
 
 Alerts go to [ntfy](https://ntfy.sh), a small self-hosted push service, on purpose **not** to the chat app the system also uses: the alarm should not depend on the thing it watches.
 
@@ -33,4 +33,4 @@ Alerts go to [ntfy](https://ntfy.sh), a small self-hosted push service, on purpo
 
 - Job names in `jobs.json` should match your cron file names, so the sync check can pair them.
 - Set the server's clock to your local time zone: `check_after` times are local.
-- Known gap, by choice: nothing watches the watcher. If the monitor itself dies, you find out when a real job fails.
+- Known gap, by choice: nothing watches the watcher. If the monitor itself dies, nothing alerts you, so silence can also mean the monitor is down. Glance at its log now and then.

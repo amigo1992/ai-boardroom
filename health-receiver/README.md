@@ -10,7 +10,7 @@ watch --> watch's phone app --> Android Health Connect --> Life Dashboard Compan
 ```
 
 - The receiver saves each delivery **unread**, exactly as it arrived, in a folder per day. Reading and charting the data is a later step; keeping the raw copy first means nothing is lost if the parser changes.
-- The log records time, size and file name only, never the health data or the token.
+- The log records each delivery's time, file name, size, content type and encoding, the header names (not their values) when a new set first appears, and the sender's address when a request is rejected. Never the health data or the token.
 - Python standard library only, one file, in its own container.
 
 ## Security - read before using
@@ -23,6 +23,7 @@ watch --> watch's phone app --> Android Health Connect --> Life Dashboard Compan
 
 ```
 cp .env.example .env && chmod 600 .env    # put a long random token in it
+mkdir -p data && sudo chown 1000:1000 data   # the container runs as user 1000
 docker compose up -d
 ```
 

@@ -11,7 +11,7 @@ A personal AI system that runs on a small computer in my home. I designed and di
 - **The home server.** A NAS ("network-attached storage") is a small, always-on computer that sits on a shelf at home, stores files and runs programs. Mine runs about 20 small services, each in its own sealed box (a "container"), so one breaking can't take down the others.
 - **The assistant.** I talk to one AI agent through Telegram, like texting a person. It answers questions from my own notes and files, logs things for me and searches the web. The AI models themselves are rented by the minute from cloud providers; everything else (the code, the files, the memory) stays at home.
 - **The daily jobs.** Scheduled programs run at fixed times without me: a morning research briefing, data collection, reminders, a weekly report. They are plain programs, not the chat assistant, so a moody AI can't break a deliverable.
-- **The safety net.** A monitor checks every job's actual output each hour and only messages my phone when something is wrong. Every night the whole system is backed up, and an encrypted copy leaves the house.
+- **The safety net.** A monitor checks every job's actual output each hour and only messages my phone when something is wrong. Every night the system's data and settings are backed up, and an encrypted copy goes to a second machine (my laptop).
 - **Private access.** Nothing is open to the internet. My phone and laptop reach home over a private network (Tailscale), and the dashboard uses its own certificate and a login.
 
 ## What it does for me each day
@@ -20,8 +20,8 @@ A personal AI system that runs on a small computer in my home. I designed and di
 |---|---|
 | Early morning | A research briefing is waiting on my phone: what my sources said overnight, where they agree, what to watch. |
 | All day | I ask the assistant questions, drop links to save for later, log notes by voice. |
-| Every hour | The monitor checks 36 scheduled jobs. Silence means all is well. |
-| Overnight | Full backup, then an encrypted off-site copy, then a test that the copy can be decrypted. |
+| Every hour | The monitor checks 33 scheduled jobs. Silence means all is well. |
+| Overnight | Full backup, then an encrypted copy for my laptop, then a test that the copy can be decrypted. |
 
 ## How it works
 
@@ -60,8 +60,8 @@ Five pieces, cleaned of anything personal. Each folder has its own README.
 
 | Folder | What it shows |
 |---|---|
-| [`monitoring/`](monitoring/) | **"Green is silent."** An hourly monitor that judges each job by its output (is the file fresh? did the log say ok today?), never by the job's own word. Alerts once a day at most, and flags any scheduled job that nobody is watching. |
-| [`backup/`](backup/) | A nightly backup that admits failure (a broken archive is renamed `.failed`, so the monitor catches it), plus an encrypted off-site copy that is test-decrypted every night. |
+| [`monitoring/`](monitoring/) | **"Green is silent."** An hourly monitor that judges each job by its output (is the file fresh? did the log say ok today?), never by the job's own word. A failing job alerts once a day at most, and the monitor flags any scheduled job that nobody is watching. |
+| [`backup/`](backup/) | A nightly backup that admits failure (a broken archive is renamed `.failed`, so the monitor catches it), plus an encrypted copy for a second machine, test-decrypted every night. |
 | [`briefing/`](briefing/) | The pattern behind my morning briefing: Python collects, the AI only writes, from a fixed template, with model fallback and a code-built footer that exposes a dead data source. |
 | [`health-receiver/`](health-receiver/) | A tiny server that receives sleep and step data pushed from my phone and files it, unread, at home. |
 | [`method/`](method/) | How one person runs AI as a build team: the documents, session routine and rules, as blank templates. |

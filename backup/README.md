@@ -1,4 +1,4 @@
-# Backup: nightly archive + encrypted off-site copy
+# Backup: nightly archive + encrypted copy off the server
 
 Two small shell scripts. Together they mean one bad night (a dead disk, a bad update, a power cut) costs at most a day.
 

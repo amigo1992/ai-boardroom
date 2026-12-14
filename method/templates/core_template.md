@@ -60,5 +60,5 @@ _Numbers are permanent; cite as "Rule N"._
 
 ## 8. Where history lives
 
-- Session logs: [file names]; search them for an exact ID (`| D245 |`), never read them whole.
+- Session logs: [file names]; search them for an exact ID (`| D123 |`), never read them whole.
 - Solved bugs: [file name].
