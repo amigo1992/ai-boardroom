@@ -155,23 +155,36 @@ def clear_resolved(state, job_name):
     state.pop(job_name, None)
 
 
+UNDELIVERED = []  # jobs whose alert ntfy did not accept this run
+
+
 def fire_alert(job_name, reason):
-    """Send ntfy alert for a failed job."""
+    """Send ntfy alert for a failed job. Return True only if ntfy accepted it (HTTP 2xx)."""
     body = f"[META] {job_name} missed\n{reason}"
     try:
-        subprocess.run(
+        r = subprocess.run(
             [
                 "curl", "-s",
+                "-o", "/dev/null",
+                "-w", "%{http_code}",
                 "-H", f"Title: Cron job missed: {job_name}",
                 "-H", "Priority: high",
                 "-H", "Tags: warning,clock",
                 "-d", body,
                 NTFY_URL
             ],
-            timeout=10
+            capture_output=True, text=True, timeout=10
         )
     except Exception as e:
-        print(f"  [alert failed] could not reach ntfy: {e}", file=sys.stderr)
+        print(f"  [alert failed] could not run curl: {e}")
+        UNDELIVERED.append(job_name)
+        return False
+    code = (r.stdout or "").strip()
+    if r.returncode == 0 and code.startswith("2"):
+        return True
+    print(f"  [alert failed] ntfy did not accept it: curl exit {r.returncode}, HTTP {code or 'none'}")
+    UNDELIVERED.append(job_name)
+    return False
 
 
 def sync_check(config):
@@ -285,15 +298,18 @@ def main():
             else:
                 print(f"  [{job_name}] FAIL — {reason} (alerting)")
                 failures.append((job_name, reason))
-                fire_alert(job_name, reason)
-                mark_alerted(state, job_name)
+                if fire_alert(job_name, reason):
+                    mark_alerted(state, job_name)
+                else:
+                    print(f"  [{job_name}] alert NOT delivered - not marked as sent; retries next run")
 
     # Save state
     save_state(state)
 
     # Summary
     if failures:
-        print(f"\n[meta_alert] {len(failures)} new failure(s) — alerts sent.")
+        sent = len(failures) - len(UNDELIVERED)
+        print(f"\n[meta_alert] {len(failures)} new failure(s) — {sent} alert(s) sent, {len(UNDELIVERED)} NOT delivered (retry next run).")
     else:
         print(f"\n[meta_alert] all checks passed (no new alerts).")
 

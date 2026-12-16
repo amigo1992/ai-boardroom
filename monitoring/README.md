@@ -34,4 +34,4 @@ Alerts go to [ntfy](https://ntfy.sh), a small self-hosted push service, on purpo
 - Job names in `jobs.json` should match your cron file names, so the sync check can pair them.
 - Set the server's clock to your local time zone: `check_after` times are local.
 - Known gap, by choice: nothing watches the watcher. If the monitor itself dies, nothing alerts you, so silence can also mean the monitor is down. Glance at its log now and then.
-- Known gap, to fix: an alert is marked as sent even if ntfy did not accept it, so if ntfy is down at a job's first failure that day, that alert is lost.
+- An alert counts as sent only when ntfy accepts it (HTTP 2xx). If ntfy is down or refuses it, the job is not marked, the next hourly run tries again, and the log's summary line says how many alerts were not delivered. (This was a known gap until December 2026.)
